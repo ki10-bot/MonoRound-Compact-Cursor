@@ -21,6 +21,11 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 > [dark large](../assets/previews/all-cursors-dark-large-split.png),
 > [light small](../assets/previews/all-cursors-light-small-split.png),
 > [light large](../assets/previews/all-cursors-light-large-split.png).
+>
+> **Windows:** the 14 cursors used by the 17 Windows pointer roles are also
+> available as `.cur` / `.ani` schemes in [`windows/`](../windows/) for every
+> variant. See the [Windows role preview](../assets/previews/readme/windows-roles.png)
+> and [INSTALL.md](INSTALL.md#windows).
 
 ## `arrow`
 
