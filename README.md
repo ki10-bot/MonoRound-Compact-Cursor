@@ -12,8 +12,6 @@
 <p align="center">
   <a href="theme/MonoRound-Compact.cape"><strong>Download the cape</strong></a>
   ·
-  <a href="dist/MonoRound-Compact-Mousecape.zip"><strong>Download the complete package</strong></a>
-  ·
   <a href="README.de.md">Deutsch</a>
 </p>
 
@@ -32,7 +30,7 @@ All cursors above use the same fixed 4× preview scale, so their relative sizes 
 ## Status cursors
 
 <p align="center">
-  <img src="assets/previews/animations/status-cursors.gif" alt="Animated wait, busy and not-allowed cursors" width="900">
+  <img src="assets/previews/animations/status-cursors.gif" alt="Animated wait, busy and not-allowed cursors" width="100%">
 </p>
 
 `wait` and `busybutclickable` use the same open-ring animation. The busy and
@@ -81,24 +79,8 @@ More details are available in [docs/INSTALL.md](docs/INSTALL.md).
 - Arrow, I-beam, hands, move, resize, copy, alias, contextual menu, screenshots,
   zoom, help, cell, poof and status cursors
 - Animated wait, busy and counting-hand cursors
-- Source builder and vector inputs
-- Ready-to-import `.cape` and release ZIP
-
-## Build from source
-
-```bash
-cd source
-python3 -m pip install -r requirements.txt
-python3 build_theme.py
-```
-
-Generated files are written to `source/dist/`.
-
-To regenerate the complete GitHub presentation after building:
-
-```bash
-python3 make_github_release.py
-```
+- Ready-to-import `.cape`
+- Light, dark, individual and animated preview assets
 
 ## Credits and legal
 
@@ -107,4 +89,5 @@ geometries are flattened and restyled from vector resources in the macOS cursor
 reference project. Apple artwork is not covered by the MIT license. This project
 is not affiliated with or endorsed by Apple. See [LEGAL.md](LEGAL.md).
 
-The builder code is available under the [MIT License](LICENSE).
+The original documentation and presentation files are available under the
+[MIT License](LICENSE).
