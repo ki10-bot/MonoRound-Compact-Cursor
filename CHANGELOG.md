@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Added light variant `MonoRound-Compact-Light.cape` (white fill, black
+  outline) with identical geometry, hotspots, animations and HiDPI
+  representations as the dark theme
+- Added light grid, individual and animated previews plus a dark-vs-light
+  comparison image
+- Added `source/build_light_theme.py` to rebuild the light variant
+
 ## 1.0.0
 
 - Initial public release

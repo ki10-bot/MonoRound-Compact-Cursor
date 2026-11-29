@@ -2,6 +2,17 @@
 
 Every image below shows the real rendered cursor at one fixed scale on both light and dark backgrounds. No cursor is individually enlarged.
 
+> **Light variant:** `MonoRound-Compact-Light.cape` (white fill, black outline)
+> contains the same 42 artworks with identical geometry, hotspots, frame
+> counts and HiDPI representations — only the fill and outline colors are
+> inverted. See the [light grid preview](../assets/previews/all-cursors-lightcape-split.png)
+> and the individual light previews in
+> [`assets/previews/individual-light/`](../assets/previews/individual-light/arrow.png)
+> (e.g. [`arrow`](../assets/previews/individual-light/arrow.png)).
+> Animated light previews: [`wait-light.gif`](../assets/previews/animations/wait-light.gif),
+> [`busybutclickable-light.gif`](../assets/previews/animations/busybutclickable-light.gif),
+> [`status-cursors-light.gif`](../assets/previews/animations/status-cursors-light.gif).
+
 ## `arrow`
 
 <p align="center"><img src="../assets/previews/individual/arrow.png" width="720" alt="arrow cursor preview"></p>
