@@ -19,7 +19,7 @@ relativen Größen ehrlich vergleichbar.
 
 ## Statuscursor
 
-![Animierte Statuscursor](assets/previews/animations/status-cursors.gif)
+![Animierte Statuscursor](assets/previews/animations/status-cursors-v2.gif)
 
 `wait` und `busybutclickable` verwenden denselben offenen Ladering.
 Bei „Beschäftigt“ und „Nicht verfügbar“ steht das Symbol mit sichtbarem Abstand
