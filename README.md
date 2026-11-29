@@ -14,6 +14,8 @@
   ·
   <a href="theme/MonoRound-Compact-Light.cape"><strong>Download the light cape</strong></a>
   ·
+  <a href="#sizes">All sizes</a>
+  ·
   <a href="README.de.md">Deutsch</a>
 </p>
 
@@ -49,6 +51,34 @@ are identical; only the fill and outline colors are swapped.
   ·
   <a href="assets/previews/individual-light/arrow.png">Individual light previews</a>
 </p>
+
+## Sizes
+
+Every color variant comes in three sizes — **Small** (0.75×), **Medium**
+(1×, the original compact scale) and **Large** (1.5×). All six capes share
+identical artwork, hotspots, animations and HiDPI representations; only the
+overall scale differs.
+
+<p align="center">
+  <img src="assets/previews/size-variants-dark.png" alt="Dark size variants comparison" width="900">
+</p>
+<p align="center">
+  <img src="assets/previews/size-variants-light.png" alt="Light size variants comparison" width="900">
+</p>
+
+| Color | Size | Mousecape name | Download |
+|---|---|---|---|
+| Dark | Small · 0.75× | Mono Round Compact Small | [`.cape`](theme/MonoRound-Compact-Small.cape) |
+| Dark | Medium · 1× | Mono Round Compact | [`.cape`](theme/MonoRound-Compact.cape) |
+| Dark | Large · 1.5× | Mono Round Compact Large | [`.cape`](theme/MonoRound-Compact-Large.cape) |
+| Light | Small · 0.75× | Mono Round Compact Light Small | [`.cape`](theme/MonoRound-Compact-Light-Small.cape) |
+| Light | Medium · 1× | Mono Round Compact Light | [`.cape`](theme/MonoRound-Compact-Light.cape) |
+| Light | Large · 1.5× | Mono Round Compact Light Large | [`.cape`](theme/MonoRound-Compact-Light-Large.cape) |
+
+Full grids: [dark small](assets/previews/all-cursors-dark-small-split.png) ·
+[dark large](assets/previews/all-cursors-dark-large-split.png) ·
+[light small](assets/previews/all-cursors-light-small-split.png) ·
+[light large](assets/previews/all-cursors-light-large-split.png)
 
 ## Status cursors
 
@@ -100,10 +130,9 @@ browser resampling:
 ## Installation
 
 1. Install [Mousecape](https://github.com/alexzielenski/Mousecape).
-2. Download and open [`MonoRound-Compact.cape`](theme/MonoRound-Compact.cape)
-   (dark theme) or [`MonoRound-Compact-Light.cape`](theme/MonoRound-Compact-Light.cape)
-   (light variant).
-3. Select **Mono Round Compact** or **Mono Round Compact Light** in Mousecape.
+2. Download and open one of the six capes in [`theme/`](theme/) — dark or
+   light, in Small, Medium or Large (see [Sizes](#sizes)).
+3. Select the matching name in Mousecape (e.g. **Mono Round Compact Large**).
 4. Press <kbd>⌘</kbd> + <kbd>Return</kbd> or choose **Apply**.
 
 To restore the default cursor, choose **Capes → Reset Cursors** in Mousecape.
@@ -115,8 +144,9 @@ More details are available in [docs/INSTALL.md](docs/INSTALL.md).
 - Arrow, I-beam, hands, move, resize, copy, alias, contextual menu, screenshots,
   zoom, help, cell, poof and status cursors
 - Animated wait, busy and counting-hand cursors
-- Ready-to-import `.cape` files: dark theme and light variant
-- Light, dark, individual and animated preview assets for both variants
+- Ready-to-import `.cape` files: dark theme and light variant, each in
+  Small (0.75×), Medium (1×) and Large (1.5×)
+- Light, dark, individual, animated and size-variant preview assets
 
 ## Credits and legal
 
