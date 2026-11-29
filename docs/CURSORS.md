@@ -9,9 +9,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 > and the individual light previews in
 > [`assets/previews/individual-light/`](../assets/previews/individual-light/arrow.png)
 > (e.g. [`arrow`](../assets/previews/individual-light/arrow.png)).
-> Animated light previews: [`wait-light.gif`](../assets/previews/animations/wait-light.gif),
-> [`busybutclickable-light.gif`](../assets/previews/animations/busybutclickable-light.gif),
-> [`status-cursors-light.gif`](../assets/previews/animations/status-cursors-light.gif).
+> Animated light previews: [`wait-light.png`](../assets/previews/animations/wait-light.png),
+> [`busybutclickable-light.png`](../assets/previews/animations/busybutclickable-light.png),
+> [`status-cursors-light.png`](../assets/previews/animations/status-cursors-light.png).
 >
 > **Size variants:** every color comes in Small (0.75×), Medium (1×, shown
 > below) and Large (1.5×) — proportionally scaled versions with identical

@@ -9,9 +9,8 @@ geometry, hotspots, frame counts and HiDPI representations are unchanged.
 
 Outputs:
   - MonoRound-Compact-Light.cape (repo root, theme/, MonoRound-Compact/theme/)
-  - Light preview grid, individual previews, animated GIFs and a
-    dark-vs-light comparison under assets/previews/ (mirrored into
-    MonoRound-Compact/assets/previews/)
+  - All preview images are rendered (with transparent backgrounds) by
+    build_previews.py, which this script runs unless --cape-only is given.
 
 Usage:
   python3 source/build_light_theme.py [--cape-only] [--previews-only]
@@ -22,7 +21,6 @@ from __future__ import annotations
 import argparse
 import io
 import plistlib
-import shutil
 from pathlib import Path
 
 import numpy as np
@@ -318,199 +316,6 @@ def paste_centered(base: Image.Image, cursor: Image.Image,
     base.alpha_composite(cursor, (cx - cursor.width // 2, cy - cursor.height // 2))
 
 
-def build_grid_preview(cape: dict) -> Image.Image:
-    columns, rows = 6, 7
-    margin, gap = 24, 12
-    card_w, card_h = 201, 168
-    header_h = 100
-    width = margin * 2 + columns * card_w + (columns - 1) * gap
-    height = header_h + rows * card_h + (rows - 1) * gap + margin
-    preview = Image.new("RGB", (width, height), PAGE_BG)
-    draw = ImageDraw.Draw(preview)
-    draw.text((margin, 26), "Complete cursor set · Light theme",
-              fill=TITLE_COLOR, font=font(30, True))
-    draw.text((margin, 66), "Every cursor uses the same fixed 4× preview scale.",
-              fill=SUBTITLE_COLOR, font=font(16))
-    for index, name in enumerate(CURSOR_ORDER):
-        col, row = index % columns, index // columns
-        x = margin + col * (card_w + gap)
-        y = header_h + row * (card_h + gap)
-        draw.rounded_rectangle(
-            (x, y, x + card_w - 1, y + card_h - 1), radius=16,
-            fill=CARD_WHITE, outline=CARD_BORDER, width=1,
-        )
-        inner_w, inner_h = card_w - 16, 124
-        inner = split_background(inner_w, inner_h, radius=10)
-        preview.paste(inner, (x + 8, y + 8), inner)
-        cursor = cursor_frame(cape, name)
-        rgba = preview.convert("RGBA")
-        paste_centered(rgba, cursor, x + card_w // 2, y + 8 + inner_h // 2)
-        preview = rgba.convert("RGB")
-        draw = ImageDraw.Draw(preview)
-        bounds = draw.textbbox((0, 0), name, font=font(13))
-        draw.text(
-            (x + card_w // 2 - (bounds[2] - bounds[0]) / 2, y + 140),
-            name, fill=LABEL_COLOR, font=font(13),
-        )
-    return preview
-
-
-def build_individual_preview(cape: dict, name: str) -> Image.Image:
-    width, height = 900, 470
-    preview = Image.new("RGB", (width, height), PAGE_BG)
-    draw = ImageDraw.Draw(preview)
-    draw.text((30, 26), name, fill=TITLE_COLOR, font=font(30, True))
-    w_pt, h_pt = visible_size(cape, name)
-    frames = cape["Cursors"][NAME_TO_ID[name]]["FrameCount"]
-    draw.text(
-        (30, 66),
-        f"{w_pt} × {h_pt} visible pt · {frames} frame"
-        + ("s" if frames != 1 else ""),
-        fill=SUBTITLE_COLOR, font=font(16),
-    )
-    card = (30, 110, 870, 440)
-    card_w, card_h = card[2] - card[0], card[3] - card[1]
-    bg = split_background(card_w, card_h, radius=24)
-    preview.paste(bg, (card[0], card[1]), bg)
-    rgba = preview.convert("RGBA")
-    cursor = cursor_frame(cape, name)
-    cy = (card[1] + card[3]) // 2
-    paste_centered(rgba, cursor, card[0] + card_w // 4, cy)
-    paste_centered(rgba, cursor, card[0] + 3 * card_w // 4, cy)
-    preview = rgba.convert("RGB")
-    draw = ImageDraw.Draw(preview)
-    draw.text((card[0] + 22, card[1] + 18), "LIGHT",
-              fill=LIGHT_TAG, font=font(13, True))
-    tag = "DARK"
-    bounds = draw.textbbox((0, 0), tag, font=font(13, True))
-    draw.text((card[2] - 22 - (bounds[2] - bounds[0]), card[1] + 18), tag,
-              fill=DARK_TAG, font=font(13, True))
-    return preview
-
-
-def build_single_gif(cape: dict, name: str) -> Image.Image:
-    entry = cape["Cursors"][NAME_TO_ID[name]]
-    frames = entry["FrameCount"]
-    duration_ms = max(1, round(float(entry["FrameDuration"]) * 1000))
-    width, height = 420, 230
-    card = (10, 40, 410, 220)
-    card_w, card_h = card[2] - card[0], card[3] - card[1]
-    images = []
-    for index in range(frames):
-        frame = Image.new("RGB", (width, height), PAGE_BG)
-        draw = ImageDraw.Draw(frame)
-        draw.text((10, 8), name, fill=TITLE_COLOR, font=font(20, True))
-        bg = split_background(card_w, card_h, radius=16)
-        frame.paste(bg, (card[0], card[1]), bg)
-        rgba = frame.convert("RGBA")
-        cursor = cursor_frame(cape, name, frame=index)
-        cy = (card[1] + card[3]) // 2
-        paste_centered(rgba, cursor, card[0] + card_w // 4, cy)
-        paste_centered(rgba, cursor, card[0] + 3 * card_w // 4, cy)
-        images.append(rgba.convert("RGB"))
-    return images[0], images, duration_ms
-
-
-def build_status_gif(cape: dict) -> tuple[Image.Image, list, int]:
-    names = ["wait", "busybutclickable", "notallowed"]
-    entry = cape["Cursors"][NAME_TO_ID["wait"]]
-    frames = entry["FrameCount"]
-    duration_ms = max(1, round(float(entry["FrameDuration"]) * 1000))
-    width, height = 900, 300
-    panels = [(10, 50, 290, 290), (305, 50, 585, 290), (600, 50, 880, 290)]
-    images = []
-    for index in range(frames):
-        frame = Image.new("RGB", (width, height), PAGE_BG)
-        draw = ImageDraw.Draw(frame)
-        draw.text((10, 8), "Status cursors · shared visual language",
-                  fill=TITLE_COLOR, font=font(20, True))
-        rgba = frame.convert("RGBA")
-        for name, (x0, y0, x1, y1) in zip(names, panels):
-            pw, ph = x1 - x0, y1 - y0
-            bg = split_background(pw, ph, radius=16)
-            rgba.paste(bg, (x0, y0), bg)
-            cursor = cursor_frame(cape, name, frame=index)
-            cy = (y0 + y1) // 2
-            paste_centered(rgba, cursor, x0 + pw // 4, cy)
-            paste_centered(rgba, cursor, x0 + 3 * pw // 4, cy)
-        frame = rgba.convert("RGB")
-        draw = ImageDraw.Draw(frame)
-        for name, (x0, y0, x1, y1) in zip(names, panels):
-            draw.text((x0 + 14, y0 + 12), name,
-                      fill=LIGHT_TAG, font=font(13, True))
-        images.append(frame)
-    return images[0], images, duration_ms
-
-
-def build_comparison(dark: dict, light: dict) -> Image.Image:
-    """Side-by-side dark vs light arrow on split backgrounds."""
-    width, height = 900, 360
-    preview = Image.new("RGB", (width, height), PAGE_BG)
-    draw = ImageDraw.Draw(preview)
-    draw.text((30, 24), "Dark vs. Light",
-              fill=TITLE_COLOR, font=font(30, True))
-    draw.text((30, 64), "Same geometry — black fill with white outline vs. "
-              "white fill with black outline.",
-              fill=SUBTITLE_COLOR, font=font(16))
-    panels = [(30, 110, 430, 330), (470, 110, 870, 330)]
-    rgba = preview.convert("RGBA")
-    for cape, (x0, y0, x1, y1), label in (
-        (dark, panels[0], "DARK"),
-        (light, panels[1], "LIGHT"),
-    ):
-        pw, ph = x1 - x0, y1 - y0
-        bg = split_background(pw, ph, radius=24)
-        rgba.paste(bg, (x0, y0), bg)
-        cursor = cursor_frame(cape, "arrow")
-        cy = (y0 + y1) // 2
-        paste_centered(rgba, cursor, x0 + pw // 4, cy)
-        paste_centered(rgba, cursor, x0 + 3 * pw // 4, cy)
-    preview = rgba.convert("RGB")
-    draw = ImageDraw.Draw(preview)
-    for (x0, y0, x1, y1), label, color in (
-        (panels[0], "DARK", LIGHT_TAG),
-        (panels[1], "LIGHT", LIGHT_TAG),
-    ):
-        draw.text((x0 + 22, y0 + 18), label, fill=color, font=font(13, True))
-    return preview
-
-
-def save_gif(first: Image.Image, frames: list, duration_ms: int,
-             path: Path) -> None:
-    first.save(
-        path, save_all=True, append_images=frames[1:],
-        duration=duration_ms, loop=0, optimize=True,
-    )
-
-
-def write_previews(dark: dict, light: dict) -> None:
-    grid = build_grid_preview(light)
-    comparison = build_comparison(dark, light)
-    for preview_root in PREVIEW_ROOTS:
-        preview_root.mkdir(parents=True, exist_ok=True)
-        grid.save(preview_root / "all-cursors-lightcape-split.png",
-                  optimize=True)
-        comparison.save(preview_root / "dark-vs-light.png", optimize=True)
-
-        individual_dir = preview_root / "individual-light"
-        individual_dir.mkdir(parents=True, exist_ok=True)
-        for name in CURSOR_ORDER:
-            build_individual_preview(light, name).save(
-                individual_dir / f"{name}.png", optimize=True
-            )
-
-        anim_dir = preview_root / "animations"
-        anim_dir.mkdir(parents=True, exist_ok=True)
-        for name in ("wait", "busybutclickable", "countinguphand",
-                     "countingdownhand", "countingupandownhand"):
-            first, frames, duration_ms = build_single_gif(light, name)
-            save_gif(first, frames, duration_ms, anim_dir / f"{name}-light.gif")
-        first, frames, duration_ms = build_status_gif(light)
-        save_gif(first, frames, duration_ms,
-                 anim_dir / "status-cursors-light.gif")
-    print(f"Wrote light previews to {len(PREVIEW_ROOTS)} preview roots.")
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cape-only", action="store_true")
@@ -534,7 +339,8 @@ def main() -> None:
             print(f"Wrote {path.relative_to(ROOT)}")
 
     if not args.cape_only:
-        write_previews(dark, light)
+        import build_previews
+        build_previews.main()
 
     print("Light variant built and validated.")
 

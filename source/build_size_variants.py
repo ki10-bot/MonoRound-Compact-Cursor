@@ -17,10 +17,8 @@ Outputs (each cape in repo root, theme/ and MonoRound-Compact/theme/):
   MonoRound-Compact-Small.cape, MonoRound-Compact-Large.cape,
   MonoRound-Compact-Light-Small.cape, MonoRound-Compact-Light-Large.cape
 
-Previews (assets/previews/ + MonoRound-Compact/assets/previews/):
-  all-cursors-dark-small-split.png, all-cursors-dark-large-split.png,
-  all-cursors-light-small-split.png, all-cursors-light-large-split.png,
-  size-variants-dark.png, size-variants-light.png
+Previews are rendered by build_previews.py (run automatically unless
+--cape-only is given).
 
 Usage:
   python3 source/build_size_variants.py [--cape-only] [--previews-only]
@@ -34,7 +32,7 @@ import plistlib
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image
 
 import build_light_theme as light_build
 
@@ -184,91 +182,6 @@ def validate_scaled(medium: dict, scaled: dict, factor: float,
             assert black > white, "dark arrow is not black-filled"
 
 
-def build_size_grid(cape: dict, title: str, subtitle: str,
-                    preview_scale: float) -> Image.Image:
-    columns, rows = 6, 7
-    margin, gap = 24, 12
-    card_w, card_h = 201, 168
-    header_h = 100
-    width = margin * 2 + columns * card_w + (columns - 1) * gap
-    height = header_h + rows * card_h + (rows - 1) * gap + margin
-    preview = Image.new("RGB", (width, height), light_build.PAGE_BG)
-    draw = ImageDraw.Draw(preview)
-    draw.text((margin, 26), title, fill=light_build.TITLE_COLOR,
-              font=light_build.font(30, True))
-    draw.text((margin, 66), subtitle, fill=light_build.SUBTITLE_COLOR,
-              font=light_build.font(16))
-    for index, name in enumerate(CURSOR_ORDER):
-        col, row = index % columns, index // columns
-        x = margin + col * (card_w + gap)
-        y = header_h + row * (card_h + gap)
-        draw.rounded_rectangle(
-            (x, y, x + card_w - 1, y + card_h - 1), radius=16,
-            fill=light_build.CARD_WHITE, outline=light_build.CARD_BORDER,
-            width=1,
-        )
-        inner_w, inner_h = card_w - 16, 124
-        inner = light_build.split_background(inner_w, inner_h, radius=10)
-        preview.paste(inner, (x + 8, y + 8), inner)
-        cursor = light_build.cursor_frame(cape, name, scale=preview_scale)
-        rgba = preview.convert("RGBA")
-        light_build.paste_centered(rgba, cursor, x + card_w // 2,
-                                   y + 8 + inner_h // 2)
-        preview = rgba.convert("RGB")
-        draw = ImageDraw.Draw(preview)
-        bounds = draw.textbbox((0, 0), name, font=light_build.font(13))
-        draw.text(
-            (x + card_w // 2 - (bounds[2] - bounds[0]) / 2, y + 140),
-            name, fill=light_build.LABEL_COLOR, font=light_build.font(13),
-        )
-    return preview
-
-
-def build_size_comparison(capes: dict[str, dict], color_label: str) -> Image.Image:
-    """3 cursors x 3 sizes at one honest 3x preview scale."""
-    names = ["arrow", "pointinghand", "wait"]
-    size_labels = [("small", "Small · 0.75×"), ("medium", "Medium · 1×"),
-                   ("large", "Large · 1.5×")]
-    margin, gap = 30, 16
-    cell_w, cell_h = 280, 170
-    header_h = 110
-    width = margin * 2 + 3 * cell_w + 2 * gap
-    height = header_h + 3 * cell_h + 2 * gap + margin
-    preview = Image.new("RGB", (width, height), light_build.PAGE_BG)
-    draw = ImageDraw.Draw(preview)
-    draw.text((margin, 24), f"Size variants · {color_label}",
-              fill=light_build.TITLE_COLOR, font=light_build.font(30, True))
-    draw.text((margin, 64),
-              "Small, medium (current) and large at the same 3× preview scale.",
-              fill=light_build.SUBTITLE_COLOR, font=light_build.font(16))
-    for row, name in enumerate(names):
-        for col, (size_key, size_label) in enumerate(size_labels):
-            x = margin + col * (cell_w + gap)
-            y = header_h + row * (cell_h + gap)
-            draw.rounded_rectangle(
-                (x, y, x + cell_w - 1, y + cell_h - 1), radius=16,
-                fill=light_build.CARD_WHITE, outline=light_build.CARD_BORDER,
-                width=1,
-            )
-            inner = light_build.split_background(cell_w - 16, cell_h - 44,
-                                                 radius=10)
-            preview.paste(inner, (x + 8, y + 8), inner)
-            cursor = light_build.cursor_frame(capes[size_key], name, scale=3)
-            rgba = preview.convert("RGBA")
-            light_build.paste_centered(
-                rgba, cursor, x + cell_w // 2, y + 8 + (cell_h - 44) // 2
-            )
-            preview = rgba.convert("RGB")
-            draw = ImageDraw.Draw(preview)
-            label = f"{name} · {size_label}"
-            bounds = draw.textbbox((0, 0), label, font=light_build.font(13))
-            draw.text(
-                (x + cell_w // 2 - (bounds[2] - bounds[0]) / 2, y + cell_h - 30),
-                label, fill=light_build.LABEL_COLOR, font=light_build.font(13),
-            )
-    return preview
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cape-only", action="store_true")
@@ -308,40 +221,8 @@ def main() -> None:
                     print(f"Wrote {path.relative_to(ROOT)}")
 
     if not args.cape_only:
-        grid_specs = {
-            "small": ("Small", "Every cursor uses the same fixed 4× preview scale.", 4),
-            "large": ("Large", "Every cursor uses the same fixed 2.5× preview scale.", 2.5),
-        }
-        grids = {}
-        for color, color_label in (("dark", "Dark"), ("light", "Light")):
-            for size_key, (size_label, subtitle, scale) in grid_specs.items():
-                grids[(color, size_key)] = build_size_grid(
-                    built[(color, size_key)],
-                    f"Complete cursor set · {color_label} · {size_label}",
-                    subtitle,
-                    scale,
-                )
-        comparisons = {
-            color: build_size_comparison(
-                {"small": built[(color, "small")],
-                 "medium": mediums[color],
-                 "large": built[(color, "large")]},
-                color_label,
-            )
-            for color, color_label in (("dark", "Dark"), ("light", "Light"))
-        }
-        for preview_root in light_build.PREVIEW_ROOTS:
-            preview_root.mkdir(parents=True, exist_ok=True)
-            for (color, size_key), image in grids.items():
-                image.save(
-                    preview_root / f"all-cursors-{color}-{size_key}-split.png",
-                    optimize=True,
-                )
-            for color, image in comparisons.items():
-                image.save(preview_root / f"size-variants-{color}.png",
-                           optimize=True)
-        print(f"Wrote size-variant previews to "
-              f"{len(light_build.PREVIEW_ROOTS)} preview roots.")
+        import build_previews
+        build_previews.main()
 
     print("Size variants built and validated.")
 

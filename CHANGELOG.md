@@ -22,6 +22,12 @@
 - Reworked the README: full-width previews for light/dark, sizes, status
   cursors, animated hands and Windows roles; download table; build section
 - Removed the German README (`README.de.md`)
+- All preview images (hero, social preview, galleries, individual previews,
+  comparisons, Windows roles) now have transparent backgrounds with neutral
+  gray text that reads on light and dark themes; rendered by the new
+  `source/build_previews.py`
+- Animated previews are now transparent APNG (`.png`) instead of GIF (GIF
+  only supports 1-bit transparency); old GIFs removed
 
 ## 1.0.0
 
