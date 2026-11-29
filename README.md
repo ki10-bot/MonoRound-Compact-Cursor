@@ -12,6 +12,8 @@
 <p align="center">
   <a href="theme/MonoRound-Compact.cape"><strong>Download the cape</strong></a>
   ·
+  <a href="theme/MonoRound-Compact-Light.cape"><strong>Download the light cape</strong></a>
+  ·
   <a href="README.de.md">Deutsch</a>
 </p>
 
@@ -26,6 +28,27 @@ All cursors above use the same fixed 4× preview scale, so their relative sizes 
 | Light | Dark |
 |---|---|
 | [![Light preview](assets/previews/all-cursors-light.png)](assets/previews/all-cursors-light.png) | [![Dark preview](assets/previews/all-cursors-dark.png)](assets/previews/all-cursors-dark.png) |
+
+## Light variant
+
+The standard theme uses a black fill with a white outline. The light variant
+inverts the colors — white fill with a black outline — for light desktops and
+light app windows. Geometry, hotspots, animations and HiDPI representations
+are identical; only the fill and outline colors are swapped.
+
+<p align="center">
+  <img src="assets/previews/dark-vs-light.png" alt="Dark and light arrow comparison" width="900">
+</p>
+
+<p align="center">
+  <img src="assets/previews/all-cursors-lightcape-split.png" alt="All light-variant cursors on light and dark backgrounds" width="100%">
+</p>
+
+<p align="center">
+  <a href="theme/MonoRound-Compact-Light.cape"><strong>Download MonoRound-Compact-Light.cape</strong></a>
+  ·
+  <a href="assets/previews/individual-light/arrow.png">Individual light previews</a>
+</p>
 
 ## Status cursors
 
@@ -49,7 +72,8 @@ not-allowed symbols sit beside an undistorted pointer, with clear spacing.
 - Compact scale close to the classic 17×23 pt macOS pointer
 - Hand silhouettes normalized to the pointer's optical size
 - Circular outline expansion for genuinely smooth corners
-- One-point white outline with no shadows or gradients
+- One-point outline with no shadows or gradients (white on the dark theme,
+  black on the light variant)
 - Transparent representations at 1×, 2×, 5× and 10×
 
 ## Complete gallery
@@ -76,8 +100,10 @@ browser resampling:
 ## Installation
 
 1. Install [Mousecape](https://github.com/alexzielenski/Mousecape).
-2. Download and open [`MonoRound-Compact.cape`](theme/MonoRound-Compact.cape).
-3. Select **Mono Round Compact** in Mousecape.
+2. Download and open [`MonoRound-Compact.cape`](theme/MonoRound-Compact.cape)
+   (dark theme) or [`MonoRound-Compact-Light.cape`](theme/MonoRound-Compact-Light.cape)
+   (light variant).
+3. Select **Mono Round Compact** or **Mono Round Compact Light** in Mousecape.
 4. Press <kbd>⌘</kbd> + <kbd>Return</kbd> or choose **Apply**.
 
 To restore the default cursor, choose **Capes → Reset Cursors** in Mousecape.
@@ -89,8 +115,8 @@ More details are available in [docs/INSTALL.md](docs/INSTALL.md).
 - Arrow, I-beam, hands, move, resize, copy, alias, contextual menu, screenshots,
   zoom, help, cell, poof and status cursors
 - Animated wait, busy and counting-hand cursors
-- Ready-to-import `.cape`
-- Light, dark, individual and animated preview assets
+- Ready-to-import `.cape` files: dark theme and light variant
+- Light, dark, individual and animated preview assets for both variants
 
 ## Credits and legal
 
