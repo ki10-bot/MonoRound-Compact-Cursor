@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/previews/hero.png" alt="Mono Round Compact" width="100%">
+  <img src="assets/images/hero.png" alt="Mono Round Compact" width="100%">
 </p>
 
 <h1 align="center">Mono Round Compact</h1>
@@ -23,15 +23,14 @@
 ## Preview
 
 <p align="center">
-  <img src="assets/previews/all-cursors-split.png" alt="All cursors on light and dark backgrounds" width="100%">
+  <img src="assets/images/all-cursors-split.png" alt="All cursors on light and dark backgrounds" width="100%">
 </p>
 
 All cursors above use the same fixed 4× preview scale, so their relative sizes are honest.
-Every preview has a transparent background, so it blends into GitHub's light and dark themes.
 
 | Light background | Dark background |
 |---|---|
-| [![Light preview](assets/previews/all-cursors-light.png)](assets/previews/all-cursors-light.png) | [![Dark preview](assets/previews/all-cursors-dark.png)](assets/previews/all-cursors-dark.png) |
+| [![Light preview](assets/images/all-cursors-light.png)](assets/images/all-cursors-light.png) | [![Dark preview](assets/images/all-cursors-dark.png)](assets/images/all-cursors-dark.png) |
 
 ## Dark and light
 
@@ -41,11 +40,11 @@ app windows. Geometry, hotspots, animations and HiDPI representations are
 identical; only the fill and outline colors are swapped.
 
 <p align="center">
-  <img src="assets/previews/readme/dark-vs-light.png" alt="Dark and light variants compared" width="100%">
+  <img src="assets/images/readme/dark-vs-light.png" alt="Dark and light variants compared" width="100%">
 </p>
 
 <p align="center">
-  <img src="assets/previews/all-cursors-lightcape-split.png" alt="All light-variant cursors on light and dark backgrounds" width="100%">
+  <img src="assets/images/all-cursors-lightcape-split.png" alt="All light-variant cursors on light and dark backgrounds" width="100%">
 </p>
 
 ## Sizes
@@ -55,18 +54,18 @@ original compact scale) and **Large** (1.5×). Artwork, hotspots and
 animations are scaled proportionally; nothing else changes.
 
 <p align="center">
-  <img src="assets/previews/readme/size-variants.png" alt="Small, medium and large in dark and light" width="100%">
+  <img src="assets/images/readme/size-variants.png" alt="Small, medium and large in dark and light" width="100%">
 </p>
 
-Full grids: [dark small](assets/previews/all-cursors-dark-small-split.png) ·
-[dark large](assets/previews/all-cursors-dark-large-split.png) ·
-[light small](assets/previews/all-cursors-light-small-split.png) ·
-[light large](assets/previews/all-cursors-light-large-split.png)
+Full grids: [dark small](assets/images/all-cursors-dark-small-split.png) ·
+[dark large](assets/images/all-cursors-dark-large-split.png) ·
+[light small](assets/images/all-cursors-light-small-split.png) ·
+[light large](assets/images/all-cursors-light-large-split.png)
 
 ## Status cursors
 
 <p align="center">
-  <img src="assets/previews/readme/status-cursors.png" alt="Animated wait, busy and not-allowed cursors" width="100%">
+  <img src="assets/images/readme/status-cursors.png" alt="Animated wait, busy and not-allowed cursors" width="100%">
 </p>
 
 `wait` and `busybutclickable` share the same open-ring animation. The busy and
@@ -75,7 +74,7 @@ not-allowed symbols sit beside an undistorted pointer, with clear spacing.
 ## Size and shape
 
 <p align="center">
-  <img src="assets/previews/size-comparison.png" alt="Optical cursor size comparison" width="100%">
+  <img src="assets/images/size-comparison.png" alt="Optical cursor size comparison" width="100%">
 </p>
 
 - Compact scale close to the classic 17×23 pt macOS pointer
@@ -89,7 +88,7 @@ not-allowed symbols sit beside an undistorted pointer, with clear spacing.
 ## Animated hands
 
 <p align="center">
-  <img src="assets/previews/readme/counting-hands.png" alt="Counting up, counting down and counting up and down animations" width="100%">
+  <img src="assets/images/readme/counting-hands.png" alt="Counting up, counting down and counting up and down animations" width="100%">
 </p>
 
 The [complete cursor gallery](docs/CURSORS.md) has an individual light/dark
@@ -108,7 +107,7 @@ every role.
 | Light | Large · 1.5× | [`MonoRound-Compact-Light-Large.cape`](theme/MonoRound-Compact-Light-Large.cape) | [`MonoRound-Compact-Light-Large/`](windows/MonoRound-Compact-Light-Large/) |
 
 **Bundles:** [`MonoRound-Compact-Mousecape.zip`](dist/MonoRound-Compact-Mousecape.zip)
-(all six capes + sources) ·
+(all six capes) ·
 [`MonoRound-Compact-Windows.zip`](dist/MonoRound-Compact-Windows.zip)
 (all six Windows schemes, 2.4 MB)
 
@@ -134,7 +133,7 @@ and Working in Background) and an `install.inf`. Every cursor stores 32, 48,
 pointer-size setting.
 
 <p align="center">
-  <img src="assets/previews/readme/windows-roles.png" alt="Windows pointer roles in dark and light" width="100%">
+  <img src="assets/images/readme/windows-roles.png" alt="Windows pointer roles in dark and light" width="100%">
 </p>
 
 #### Option A · Built-in Windows settings (recommended)
@@ -211,28 +210,7 @@ they move to the bottom-right corner of the box, as in Windows' own
 | Variants | Dark / Light × Small / Medium / Large | Dark / Light × Small / Medium / Large |
 
 The theme covers the arrow, I-beam, hands, move, resize, copy, alias,
-contextual menu, screenshots, zoom, help, cell, poof and status cursors, plus
-light, dark, individual, animated and size-variant preview images.
-
-## Building from source
-
-The repository ships the scripts that produce every file:
-
-| Script | Output |
-|---|---|
-| `source/build_theme.py` (inside the Mousecape zip) | Dark medium cape from the vector sources |
-| [`source/build_light_theme.py`](source/build_light_theme.py) | Light cape |
-| [`source/build_size_variants.py`](source/build_size_variants.py) | Small and Large capes |
-| [`source/build_windows_cursors.py`](source/build_windows_cursors.py) | Windows `.cur` / `.ani` schemes and `install.inf` |
-| [`source/build_previews.py`](source/build_previews.py) | Every preview image (transparent PNG / APNG) |
-
-```bash
-python3 -m pip install pillow numpy
-python3 source/build_light_theme.py --cape-only
-python3 source/build_size_variants.py --cape-only
-python3 source/build_windows_cursors.py
-python3 source/build_previews.py
-```
+contextual menu, screenshots, zoom, help, cell, poof and status cursors.
 
 ## Credits and legal
 

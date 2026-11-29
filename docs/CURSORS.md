@@ -1,35 +1,24 @@
 # Complete cursor gallery
 
-Every image below shows the real rendered cursor at one fixed scale on both light and dark backgrounds. No cursor is individually enlarged.
+Every cursor in the dark theme (black fill, white outline) and the light
+variant (white fill, black outline), shown at a fixed 8× scale on light and
+dark backgrounds. Animated cursors play their real animation. The visible
+size and Mousecape identifiers apply to the Medium (1×) capes; Small and
+Large scale them by 0.75× and 1.5×.
 
-> **Light variant:** `MonoRound-Compact-Light.cape` (white fill, black outline)
-> contains the same 42 artworks with identical geometry, hotspots, frame
-> counts and HiDPI representations — only the fill and outline colors are
-> inverted. See the [light grid preview](../assets/previews/all-cursors-lightcape-split.png)
-> and the individual light previews in
-> [`assets/previews/individual-light/`](../assets/previews/individual-light/arrow.png)
-> (e.g. [`arrow`](../assets/previews/individual-light/arrow.png)).
-> Animated light previews: [`wait-light.png`](../assets/previews/animations/wait-light.png),
-> [`busybutclickable-light.png`](../assets/previews/animations/busybutclickable-light.png),
-> [`status-cursors-light.png`](../assets/previews/animations/status-cursors-light.png).
->
-> **Size variants:** every color comes in Small (0.75×), Medium (1×, shown
-> below) and Large (1.5×) — proportionally scaled versions with identical
-> artwork, hotspots and animations. See the
-> [size comparison](../assets/previews/size-variants-dark.png) and the full
-> grids: [dark small](../assets/previews/all-cursors-dark-small-split.png),
-> [dark large](../assets/previews/all-cursors-dark-large-split.png),
-> [light small](../assets/previews/all-cursors-light-small-split.png),
-> [light large](../assets/previews/all-cursors-light-large-split.png).
->
-> **Windows:** the 14 cursors used by the 17 Windows pointer roles are also
-> available as `.cur` / `.ani` schemes in [`windows/`](../windows/) for every
-> variant. See the [Windows role preview](../assets/previews/readme/windows-roles.png)
-> and [INSTALL.md](INSTALL.md#windows).
+More previews: [all cursors, light variant](../assets/images/all-cursors-lightcape-split.png) ·
+[sizes](../assets/images/readme/size-variants.png) ·
+[small dark](../assets/images/all-cursors-dark-small-split.png) ·
+[large dark](../assets/images/all-cursors-dark-large-split.png) ·
+[small light](../assets/images/all-cursors-light-small-split.png) ·
+[large light](../assets/images/all-cursors-light-large-split.png) ·
+[Windows roles](../assets/images/readme/windows-roles.png)
 
 ## `arrow`
 
-<p align="center"><img src="../assets/previews/individual/arrow.png" width="720" alt="arrow cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/arrow.png" width="100%" alt="arrow dark"> | <img src="../assets/images/individual-light/arrow.png" width="100%" alt="arrow light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -37,7 +26,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `ibeam`
 
-<p align="center"><img src="../assets/previews/individual/ibeam.png" width="720" alt="ibeam cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/ibeam.png" width="100%" alt="ibeam dark"> | <img src="../assets/images/individual-light/ibeam.png" width="100%" alt="ibeam light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -45,7 +36,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `wait`
 
-<p align="center"><img src="../assets/previews/individual/wait.png" width="720" alt="wait cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/animations/wait.png" width="100%" alt="wait dark"> | <img src="../assets/images/animations/wait-light.png" width="100%" alt="wait light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -53,7 +46,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `poof`
 
-<p align="center"><img src="../assets/previews/individual/poof.png" width="720" alt="poof cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/poof.png" width="100%" alt="poof dark"> | <img src="../assets/images/individual-light/poof.png" width="100%" alt="poof light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -61,7 +56,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `busybutclickable`
 
-<p align="center"><img src="../assets/previews/individual/busybutclickable.png" width="720" alt="busybutclickable cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/animations/busybutclickable.png" width="100%" alt="busybutclickable dark"> | <img src="../assets/images/animations/busybutclickable-light.png" width="100%" alt="busybutclickable light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -69,7 +66,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `notallowed`
 
-<p align="center"><img src="../assets/previews/individual/notallowed.png" width="720" alt="notallowed cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/notallowed.png" width="100%" alt="notallowed dark"> | <img src="../assets/images/individual-light/notallowed.png" width="100%" alt="notallowed light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -77,7 +76,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `move`
 
-<p align="center"><img src="../assets/previews/individual/move.png" width="720" alt="move cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/move.png" width="100%" alt="move dark"> | <img src="../assets/images/individual-light/move.png" width="100%" alt="move light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -85,7 +86,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `copy`
 
-<p align="center"><img src="../assets/previews/individual/copy.png" width="720" alt="copy cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/copy.png" width="100%" alt="copy dark"> | <img src="../assets/images/individual-light/copy.png" width="100%" alt="copy light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -93,7 +96,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `makealias`
 
-<p align="center"><img src="../assets/previews/individual/makealias.png" width="720" alt="makealias cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/makealias.png" width="100%" alt="makealias dark"> | <img src="../assets/images/individual-light/makealias.png" width="100%" alt="makealias light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -101,7 +106,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `contextualmenu`
 
-<p align="center"><img src="../assets/previews/individual/contextualmenu.png" width="720" alt="contextualmenu cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/contextualmenu.png" width="100%" alt="contextualmenu dark"> | <img src="../assets/images/individual-light/contextualmenu.png" width="100%" alt="contextualmenu light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -109,7 +116,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `cross`
 
-<p align="center"><img src="../assets/previews/individual/cross.png" width="720" alt="cross cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/cross.png" width="100%" alt="cross dark"> | <img src="../assets/images/individual-light/cross.png" width="100%" alt="cross light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -117,7 +126,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `screenshotselection`
 
-<p align="center"><img src="../assets/previews/individual/screenshotselection.png" width="720" alt="screenshotselection cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/screenshotselection.png" width="100%" alt="screenshotselection dark"> | <img src="../assets/images/individual-light/screenshotselection.png" width="100%" alt="screenshotselection light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -125,7 +136,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `screenshotwindow`
 
-<p align="center"><img src="../assets/previews/individual/screenshotwindow.png" width="720" alt="screenshotwindow cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/screenshotwindow.png" width="100%" alt="screenshotwindow dark"> | <img src="../assets/images/individual-light/screenshotwindow.png" width="100%" alt="screenshotwindow light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -133,7 +146,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `closedhand`
 
-<p align="center"><img src="../assets/previews/individual/closedhand.png" width="720" alt="closedhand cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/closedhand.png" width="100%" alt="closedhand dark"> | <img src="../assets/images/individual-light/closedhand.png" width="100%" alt="closedhand light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -141,7 +156,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `openhand`
 
-<p align="center"><img src="../assets/previews/individual/openhand.png" width="720" alt="openhand cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/openhand.png" width="100%" alt="openhand dark"> | <img src="../assets/images/individual-light/openhand.png" width="100%" alt="openhand light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -149,7 +166,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `pointinghand`
 
-<p align="center"><img src="../assets/previews/individual/pointinghand.png" width="720" alt="pointinghand cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/pointinghand.png" width="100%" alt="pointinghand dark"> | <img src="../assets/images/individual-light/pointinghand.png" width="100%" alt="pointinghand light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -157,7 +176,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `countinguphand`
 
-<p align="center"><img src="../assets/previews/individual/countinguphand.png" width="720" alt="countinguphand cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/animations/countinguphand.png" width="100%" alt="countinguphand dark"> | <img src="../assets/images/animations/countinguphand-light.png" width="100%" alt="countinguphand light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -165,7 +186,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `countingdownhand`
 
-<p align="center"><img src="../assets/previews/individual/countingdownhand.png" width="720" alt="countingdownhand cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/animations/countingdownhand.png" width="100%" alt="countingdownhand dark"> | <img src="../assets/images/animations/countingdownhand-light.png" width="100%" alt="countingdownhand light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -173,7 +196,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `countingupandownhand`
 
-<p align="center"><img src="../assets/previews/individual/countingupandownhand.png" width="720" alt="countingupandownhand cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/animations/countingupandownhand.png" width="100%" alt="countingupandownhand dark"> | <img src="../assets/images/animations/countingupandownhand-light.png" width="100%" alt="countingupandownhand light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -181,7 +206,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `resizeleft`
 
-<p align="center"><img src="../assets/previews/individual/resizeleft.png" width="720" alt="resizeleft cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/resizeleft.png" width="100%" alt="resizeleft dark"> | <img src="../assets/images/individual-light/resizeleft.png" width="100%" alt="resizeleft light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -189,7 +216,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `resizeright`
 
-<p align="center"><img src="../assets/previews/individual/resizeright.png" width="720" alt="resizeright cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/resizeright.png" width="100%" alt="resizeright dark"> | <img src="../assets/images/individual-light/resizeright.png" width="100%" alt="resizeright light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -197,7 +226,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `resizeleftright`
 
-<p align="center"><img src="../assets/previews/individual/resizeleftright.png" width="720" alt="resizeleftright cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/resizeleftright.png" width="100%" alt="resizeleftright dark"> | <img src="../assets/images/individual-light/resizeleftright.png" width="100%" alt="resizeleftright light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -205,7 +236,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `cell`
 
-<p align="center"><img src="../assets/previews/individual/cell.png" width="720" alt="cell cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/cell.png" width="100%" alt="cell dark"> | <img src="../assets/images/individual-light/cell.png" width="100%" alt="cell light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -213,7 +246,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `resizeup`
 
-<p align="center"><img src="../assets/previews/individual/resizeup.png" width="720" alt="resizeup cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/resizeup.png" width="100%" alt="resizeup dark"> | <img src="../assets/images/individual-light/resizeup.png" width="100%" alt="resizeup light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -221,7 +256,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `resizedown`
 
-<p align="center"><img src="../assets/previews/individual/resizedown.png" width="720" alt="resizedown cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/resizedown.png" width="100%" alt="resizedown dark"> | <img src="../assets/images/individual-light/resizedown.png" width="100%" alt="resizedown light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -229,7 +266,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `resizeupdown`
 
-<p align="center"><img src="../assets/previews/individual/resizeupdown.png" width="720" alt="resizeupdown cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/resizeupdown.png" width="100%" alt="resizeupdown dark"> | <img src="../assets/images/individual-light/resizeupdown.png" width="100%" alt="resizeupdown light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -237,7 +276,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `ibeamvertical`
 
-<p align="center"><img src="../assets/previews/individual/ibeamvertical.png" width="720" alt="ibeamvertical cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/ibeamvertical.png" width="100%" alt="ibeamvertical dark"> | <img src="../assets/images/individual-light/ibeamvertical.png" width="100%" alt="ibeamvertical light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -245,7 +286,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `resizeeast`
 
-<p align="center"><img src="../assets/previews/individual/resizeeast.png" width="720" alt="resizeeast cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/resizeeast.png" width="100%" alt="resizeeast dark"> | <img src="../assets/images/individual-light/resizeeast.png" width="100%" alt="resizeeast light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -253,7 +296,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `resizeeastwest`
 
-<p align="center"><img src="../assets/previews/individual/resizeeastwest.png" width="720" alt="resizeeastwest cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/resizeeastwest.png" width="100%" alt="resizeeastwest dark"> | <img src="../assets/images/individual-light/resizeeastwest.png" width="100%" alt="resizeeastwest light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -261,7 +306,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `resizenortheast`
 
-<p align="center"><img src="../assets/previews/individual/resizenortheast.png" width="720" alt="resizenortheast cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/resizenortheast.png" width="100%" alt="resizenortheast dark"> | <img src="../assets/images/individual-light/resizenortheast.png" width="100%" alt="resizenortheast light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -269,7 +316,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `resizenortheastsouthwest`
 
-<p align="center"><img src="../assets/previews/individual/resizenortheastsouthwest.png" width="720" alt="resizenortheastsouthwest cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/resizenortheastsouthwest.png" width="100%" alt="resizenortheastsouthwest dark"> | <img src="../assets/images/individual-light/resizenortheastsouthwest.png" width="100%" alt="resizenortheastsouthwest light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -277,7 +326,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `resizenorth`
 
-<p align="center"><img src="../assets/previews/individual/resizenorth.png" width="720" alt="resizenorth cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/resizenorth.png" width="100%" alt="resizenorth dark"> | <img src="../assets/images/individual-light/resizenorth.png" width="100%" alt="resizenorth light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -285,7 +336,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `resizenorthsouth`
 
-<p align="center"><img src="../assets/previews/individual/resizenorthsouth.png" width="720" alt="resizenorthsouth cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/resizenorthsouth.png" width="100%" alt="resizenorthsouth dark"> | <img src="../assets/images/individual-light/resizenorthsouth.png" width="100%" alt="resizenorthsouth light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -293,7 +346,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `resizenorthwest`
 
-<p align="center"><img src="../assets/previews/individual/resizenorthwest.png" width="720" alt="resizenorthwest cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/resizenorthwest.png" width="100%" alt="resizenorthwest dark"> | <img src="../assets/images/individual-light/resizenorthwest.png" width="100%" alt="resizenorthwest light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -301,7 +356,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `resizenorthwestsoutheast`
 
-<p align="center"><img src="../assets/previews/individual/resizenorthwestsoutheast.png" width="720" alt="resizenorthwestsoutheast cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/resizenorthwestsoutheast.png" width="100%" alt="resizenorthwestsoutheast dark"> | <img src="../assets/images/individual-light/resizenorthwestsoutheast.png" width="100%" alt="resizenorthwestsoutheast light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -309,7 +366,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `resizesoutheast`
 
-<p align="center"><img src="../assets/previews/individual/resizesoutheast.png" width="720" alt="resizesoutheast cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/resizesoutheast.png" width="100%" alt="resizesoutheast dark"> | <img src="../assets/images/individual-light/resizesoutheast.png" width="100%" alt="resizesoutheast light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -317,7 +376,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `resizesouth`
 
-<p align="center"><img src="../assets/previews/individual/resizesouth.png" width="720" alt="resizesouth cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/resizesouth.png" width="100%" alt="resizesouth dark"> | <img src="../assets/images/individual-light/resizesouth.png" width="100%" alt="resizesouth light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -325,7 +386,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `resizesouthwest`
 
-<p align="center"><img src="../assets/previews/individual/resizesouthwest.png" width="720" alt="resizesouthwest cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/resizesouthwest.png" width="100%" alt="resizesouthwest dark"> | <img src="../assets/images/individual-light/resizesouthwest.png" width="100%" alt="resizesouthwest light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -333,7 +396,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `resizewest`
 
-<p align="center"><img src="../assets/previews/individual/resizewest.png" width="720" alt="resizewest cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/resizewest.png" width="100%" alt="resizewest dark"> | <img src="../assets/images/individual-light/resizewest.png" width="100%" alt="resizewest light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -341,7 +406,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `help`
 
-<p align="center"><img src="../assets/previews/individual/help.png" width="720" alt="help cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/help.png" width="100%" alt="help dark"> | <img src="../assets/images/individual-light/help.png" width="100%" alt="help light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -349,7 +416,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `zoomin`
 
-<p align="center"><img src="../assets/previews/individual/zoomin.png" width="720" alt="zoomin cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/zoomin.png" width="100%" alt="zoomin dark"> | <img src="../assets/images/individual-light/zoomin.png" width="100%" alt="zoomin light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
@@ -357,7 +426,9 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 
 ## `zoomout`
 
-<p align="center"><img src="../assets/previews/individual/zoomout.png" width="720" alt="zoomout cursor preview"></p>
+| Dark | Light |
+|---|---|
+| <img src="../assets/images/individual/zoomout.png" width="100%" alt="zoomout dark"> | <img src="../assets/images/individual-light/zoomout.png" width="100%" alt="zoomout light"> |
 
 | Visible size | Frames | Mousecape identifier(s) |
 |---:|---:|---|
