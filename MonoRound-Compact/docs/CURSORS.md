@@ -12,6 +12,15 @@ Every image below shows the real rendered cursor at one fixed scale on both ligh
 > Animated light previews: [`wait-light.gif`](../assets/previews/animations/wait-light.gif),
 > [`busybutclickable-light.gif`](../assets/previews/animations/busybutclickable-light.gif),
 > [`status-cursors-light.gif`](../assets/previews/animations/status-cursors-light.gif).
+>
+> **Size variants:** every color comes in Small (0.75×), Medium (1×, shown
+> below) and Large (1.5×) — proportionally scaled versions with identical
+> artwork, hotspots and animations. See the
+> [size comparison](../assets/previews/size-variants-dark.png) and the full
+> grids: [dark small](../assets/previews/all-cursors-dark-small-split.png),
+> [dark large](../assets/previews/all-cursors-dark-large-split.png),
+> [light small](../assets/previews/all-cursors-light-small-split.png),
+> [light large](../assets/previews/all-cursors-light-large-split.png).
 
 ## `arrow`
 

@@ -8,6 +8,11 @@
 - Added light grid, individual and animated previews plus a dark-vs-light
   comparison image
 - Added `source/build_light_theme.py` to rebuild the light variant
+- Added Small (0.75×) and Large (1.5×) size variants for both colors
+  (`MonoRound-Compact-Small/Large`, `MonoRound-Compact-Light-Small/Large`);
+  Medium (1×) remains the original compact scale
+- Added size-variant grid previews and size comparison images
+- Added `source/build_size_variants.py` to rebuild the size variants
 
 ## 1.0.0
 
