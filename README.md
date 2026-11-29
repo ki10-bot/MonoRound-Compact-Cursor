@@ -27,6 +27,7 @@
 </p>
 
 All cursors above use the same fixed 4× preview scale, so their relative sizes are honest.
+Every preview has a transparent background, so it blends into GitHub's light and dark themes.
 
 | Light background | Dark background |
 |---|---|
@@ -65,7 +66,7 @@ Full grids: [dark small](assets/previews/all-cursors-dark-small-split.png) ·
 ## Status cursors
 
 <p align="center">
-  <img src="assets/previews/readme/status-cursors.gif" alt="Animated wait, busy and not-allowed cursors" width="100%">
+  <img src="assets/previews/readme/status-cursors.png" alt="Animated wait, busy and not-allowed cursors" width="100%">
 </p>
 
 `wait` and `busybutclickable` share the same open-ring animation. The busy and
@@ -88,7 +89,7 @@ not-allowed symbols sit beside an undistorted pointer, with clear spacing.
 ## Animated hands
 
 <p align="center">
-  <img src="assets/previews/readme/counting-hands.gif" alt="Counting up, counting down and counting up and down animations" width="100%">
+  <img src="assets/previews/readme/counting-hands.png" alt="Counting up, counting down and counting up and down animations" width="100%">
 </p>
 
 The [complete cursor gallery](docs/CURSORS.md) has an individual light/dark
@@ -220,17 +221,17 @@ The repository ships the scripts that produce every file:
 | Script | Output |
 |---|---|
 | `source/build_theme.py` (inside the Mousecape zip) | Dark medium cape from the vector sources |
-| [`source/build_light_theme.py`](source/build_light_theme.py) | Light cape and light previews |
-| [`source/build_size_variants.py`](source/build_size_variants.py) | Small and Large capes and their previews |
+| [`source/build_light_theme.py`](source/build_light_theme.py) | Light cape |
+| [`source/build_size_variants.py`](source/build_size_variants.py) | Small and Large capes |
 | [`source/build_windows_cursors.py`](source/build_windows_cursors.py) | Windows `.cur` / `.ani` schemes and `install.inf` |
-| [`source/build_readme_previews.py`](source/build_readme_previews.py) | Full-width README images |
+| [`source/build_previews.py`](source/build_previews.py) | Every preview image (transparent PNG / APNG) |
 
 ```bash
 python3 -m pip install pillow numpy
-python3 source/build_light_theme.py
-python3 source/build_size_variants.py
+python3 source/build_light_theme.py --cape-only
+python3 source/build_size_variants.py --cape-only
 python3 source/build_windows_cursors.py
-python3 source/build_readme_previews.py
+python3 source/build_previews.py
 ```
 
 ## Credits and legal
