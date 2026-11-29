@@ -1,7 +1,7 @@
 # Legal notice
 
-The builder scripts and original project documentation are released under the
-MIT License in this repository.
+The original project documentation and presentation files are released under
+the MIT License in this repository.
 
 The supplied reference pointer and cursor artwork derived from macOS vector
 resources are not covered by that license. Apple retains all rights to its

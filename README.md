@@ -30,7 +30,7 @@ All cursors above use the same fixed 4× preview scale, so their relative sizes 
 ## Status cursors
 
 <p align="center">
-  <img src="assets/previews/animations/status-cursors.gif" alt="Animated wait, busy and not-allowed cursors" width="100%">
+  <img src="assets/previews/animations/status-cursors-v2.gif" alt="Animated wait, busy and not-allowed cursors" width="900">
 </p>
 
 `wait` and `busybutclickable` use the same open-ring animation. The busy and
@@ -38,7 +38,7 @@ not-allowed symbols sit beside an undistorted pointer, with clear spacing.
 
 | Wait | Busy but clickable |
 |---|---|
-| ![Wait animation](assets/previews/animations/wait.gif) | ![Busy animation](assets/previews/animations/busybutclickable.gif) |
+| <img src="assets/previews/animations/wait-v2.gif" width="420" alt="Wait animation"> | <img src="assets/previews/animations/busybutclickable-v2.gif" width="420" alt="Busy animation"> |
 
 ## Size and shape
 
@@ -57,11 +57,21 @@ not-allowed symbols sit beside an undistorted pointer, with clear spacing.
 The [complete cursor gallery](docs/CURSORS.md) contains an individual light/dark
 preview, visible dimensions, frame count and Mousecape identifiers for every role.
 
-Animated hand sequences:
+Animated hand sequences are displayed at their native GitHub size to avoid
+browser resampling:
 
-| Counting up | Counting down | Counting up and down |
-|---|---|---|
-| ![Counting up](assets/previews/animations/countinguphand.gif) | ![Counting down](assets/previews/animations/countingdownhand.gif) | ![Counting up and down](assets/previews/animations/countingupandownhand.gif) |
+<p align="center">
+  <strong>Counting up</strong><br>
+  <img src="assets/previews/animations/countinguphand-v2.gif" width="420" alt="Counting up animation">
+</p>
+<p align="center">
+  <strong>Counting down</strong><br>
+  <img src="assets/previews/animations/countingdownhand-v2.gif" width="420" alt="Counting down animation">
+</p>
+<p align="center">
+  <strong>Counting up and down</strong><br>
+  <img src="assets/previews/animations/countingupandownhand-v2.gif" width="420" alt="Counting up and down animation">
+</p>
 
 ## Installation
 
